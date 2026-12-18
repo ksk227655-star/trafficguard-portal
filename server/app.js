@@ -1,5 +1,6 @@
 import express from 'express';
 import cors from 'cors';
+import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import authRoutes from './routes/authRoutes.js';
@@ -17,6 +18,7 @@ const app = express();
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
+app.set('trust proxy', 1);
 app.disable('x-powered-by');
 app.use(securityHeaders);
 
@@ -29,6 +31,9 @@ app.use(
   cors({
     origin: (origin, callback) => {
       if (!origin || allowedOrigins.includes(origin)) {
+        return callback(null, true);
+      }
+      if (process.env.RENDER_EXTERNAL_URL && origin === process.env.RENDER_EXTERNAL_URL) {
         return callback(null, true);
       }
       return callback(new Error('Origin not permitted by CORS policy'));
@@ -45,7 +50,7 @@ app.use(sanitizeRequest);
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
 // Health Check
-app.get('/', (req, res) => {
+app.get('/api/health', (req, res) => {
   res.json({
     success: true,
     service: 'TrafficGuard Enforcement & Citizen Portal API',
@@ -61,6 +66,26 @@ app.use('/api/reports', reportRoutes);
 app.use('/api/fines', fineRoutes);
 app.use('/api/disputes', disputeRoutes);
 app.use('/api/admin', adminRoutes);
+
+// Serve built React frontend in production (Render single-service deployment)
+const clientDistPath = path.resolve(__dirname, '..', 'client', 'dist');
+if (process.env.NODE_ENV === 'production' && fs.existsSync(clientDistPath)) {
+  app.use(express.static(clientDistPath));
+  app.get('*', (req, res, next) => {
+    if (req.path.startsWith('/api') || req.path.startsWith('/uploads')) {
+      return next();
+    }
+    return res.sendFile(path.join(clientDistPath, 'index.html'));
+  });
+} else {
+  app.get('/', (req, res) => {
+    res.json({
+      success: true,
+      service: 'TrafficGuard Enforcement & Citizen Portal API',
+      status: 'operational'
+    });
+  });
+}
 
 // Error Handling
 app.use(notFound);

@@ -1,0 +1,13 @@
+{
+  "name": "trafficguard-portal",
+  "private": true,
+  "version": "1.0.0",
+  "description": "TrafficGuard Municipal Traffic Violation, Verification & Fine Management Platform",
+  "scripts": {
+    "build": "npm install --prefix server --omit=dev && npm install --prefix client --include=dev && npm run build --prefix client",
+    "start": "npm start --prefix server"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

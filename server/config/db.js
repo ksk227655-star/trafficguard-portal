@@ -2,10 +2,12 @@ import mongoose from 'mongoose';
 import os from 'os';
 import path from 'path';
 import { seedTrafficGuardData } from '../utils/seedData.js';
+import { ensureSampleEvidenceFiles } from '../utils/sampleEvidence.js';
 
 let memoryServer = null;
 
 const connectDB = async () => {
+  ensureSampleEvidenceFiles();
   const uri = process.env.MONGO_URI || 'mongodb://localhost:27017/trafficguard';
 
   const isRemote = uri.startsWith('mongodb+srv://') || (!uri.includes('localhost') && !uri.includes('127.0.0.1'));
