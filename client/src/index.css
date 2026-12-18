@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+    color: #0F172A;
+    background-color: #F4F6F8;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-[#F4F6F8] text-slate-900 antialiased min-h-screen selection:bg-civic-800 selection:text-white;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Public Sans', 'IBM Plex Sans', system-ui, sans-serif;
+  }
+}
+
+.civic-surface {
+  @apply bg-white border border-slate-200/90 shadow-card;
+}
+
+.bg-civic-grid {
+  background-image:
+    linear-gradient(to right, rgba(15, 45, 74, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 45, 74, 0.04) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.bg-navy-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Tactile stamped license-plate chip */
+.plate-chip {
+  @apply inline-flex items-center pl-2 pr-2.5 py-0.5 rounded-[5px] bg-[#FFFBEB] border border-amber-400/70 border-l-[4px] border-l-civic-800 text-slate-900 font-mono text-xs font-semibold tracking-wider uppercase shadow-[0_1px_0_rgba(15,23,42,0.06)];
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle custom scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #F1F5F9;
+}
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+@media print {
+  body {
+    background: #FFFFFF !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
